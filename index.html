@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruit Ninja Slicer</title>
+  <link rel="icon" href="https://m.media-amazon.com/images/I/81B-B6jUtNL.png" type="image/png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="game-container">
+    <video id="input-video" playsinline></video>
+    <canvas id="output-canvas" width="640" height="480"></canvas>
+
+    <div id="hud">
+      <div id="score-label">SCORE: 0</div>
+      <div id="lives-label">❤️❤️❤️</div>
+    </div>
+
+<!-- Start Overlay -->
+    <div id="start-overlay" class="overlay">
+      <div class="overlay-card glow-card">
+        <div class="game-logo">
+          <svg class="ninja-fruit-icon floating" viewBox="0 0 100 100">
+            <path d="M 10 40 A 40 40 0 0 0 90 40 Z" fill="#2e7d32" />
+            <path d="M 15 40 A 35 35 0 0 0 85 40 Z" fill="#e53935" />
+            <path d="M 30 52 L 45 52 L 42 57 L 33 57 Z" fill="#ffffff" />
+            <path d="M 55 52 L 70 52 L 67 57 L 58 57 Z" fill="#ffffff" />
+            <circle cx="39" cy="54" r="2" fill="#000" />
+            <circle cx="61" cy="54" r="2" fill="#000" />
+            <path d="M 5 25 L 95 65" stroke="#00ffff" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <h1 class="logo-title">FRUIT<span class="highlight neon-glow">NINJA</span></h1>
+        </div>
+
+        <!-- Colorful Instruction Cards -->
+        <div class="instructions-box">
+          <p class="instruction-text">
+            Raise your <span class="badge badge-finger">☝️ INDEX FINGER</span> in front of the <span class="badge badge-cam">📷 CAMERA</span> to <span class="badge badge-slice">⚔️ SLICE FRUIT</span>.
+          </p>
+          <p class="instruction-warning">
+            <span class="badge badge-bomb">💣 AVOID BOMBS!</span>
+          </p>
+        </div>
+
+        <!-- Background Mode Toggle Button -->
+        <div class="setting-row">
+          <button id="bg-toggle-btn" class="toggle-btn glow-btn-alt">
+            <span class="btn-icon">⚙️</span> MODE: <span id="bg-mode-label">NINJA DOJO</span>
+          </button>
+        </div>
+
+        <button id="start-btn" class="btn pulse-start-btn">
+          <span>START GAME ⚡</span>
+        </button>
+      </div>
+    </div>
+
+<!-- Game Over Overlay -->
+    <div id="game-over-overlay" class="overlay">
+      <div class="overlay-card game-over-card">
+        <!-- Background Radial Pulse & Glitch Layer -->
+        <div class="neon-aura"></div>
+
+        <div class="game-over-header">
+          <div class="bomb-icon-wrapper floating">💣</div>
+          <h1 class="game-over-title">GAME <span class="neon-shatter">OVER</span></h1>
+          <p class="game-over-tagline">YOUR BLADE HAS FALLEN</p>
+        </div>
+
+        <!-- Colorful Score Badges -->
+        <div class="stats-grid">
+          <div class="stat-card score-card">
+            <span class="stat-icon">🎯</span>
+            <span class="stat-title">SCORE</span>
+            <span id="final-score" class="stat-count">0</span>
+          </div>
+          <div class="stat-card best-card">
+            <span class="stat-icon">👑</span>
+            <span class="stat-title">BEST</span>
+            <span id="high-score" class="stat-count">0</span>
+         </div>
+       </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button id="restart-btn" class="btn primary-btn">PLAY AGAIN</button>
+      <button class="btn bg-toggle-btn secondary-btn">BACKGROUND: NINJA DOJO</button>
+    </div>
+  </div>
+</div>
+
+        <!-- Restart Action Button -->
+        <button id="restart-btn" class="btn pulse-restart-btn">
+          <span>SLICE AGAIN ⚔️</span>
+        </button>
+      </div>
+    </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
